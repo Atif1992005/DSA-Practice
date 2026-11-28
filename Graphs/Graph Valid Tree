@@ -1,0 +1,72 @@
+/*
+Graph Valid Tree
+
+Given n nodes and m undirected edges, check whether
+the graph forms a valid tree.
+
+A valid tree must be connected and have no cycles.
+
+Example:
+Input:
+5 4
+0 1
+0 2
+0 3
+1 4
+
+Output:
+true
+*/
+
+import java.util.*;
+
+public class GraphValidTree {
+
+    static boolean solve(int n,ArrayList<ArrayList<Integer>> a) {
+        boolean[] vis=new boolean[n];
+        Queue<Integer> q=new LinkedList<>();
+
+        q.add(0);
+        vis[0]=true;
+        int count=0;
+
+        while(!q.isEmpty()) {
+            int x=q.remove();
+            count++;
+
+            for(int y:a.get(x)) {
+                if(!vis[y]) {
+                    vis[y]=true;
+                    q.add(y);
+                }
+            }
+        }
+
+        return count==n;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+
+        ArrayList<ArrayList<Integer>> a=new ArrayList<>();
+
+        for(int i=0;i<n;i++)
+            a.add(new ArrayList<>());
+
+        for(int i=0;i<m;i++) {
+            int x=sc.nextInt();
+            int y=sc.nextInt();
+
+            a.get(x).add(y);
+            a.get(y).add(x);
+        }
+
+        if(m!=n-1)
+            System.out.println(false);
+        else
+            System.out.println(solve(n,a));
+    }
+}
