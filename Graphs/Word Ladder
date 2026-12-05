@@ -1,0 +1,92 @@
+/*
+Word Ladder
+
+Given a beginWord, endWord and a word list.
+
+Change only one character at a time.
+Every changed word must exist in the word list.
+
+Find the minimum number of words in the sequence.
+
+If transformation is not possible, return 0.
+
+Example:
+Input:
+hit cog
+6
+hot dot dog lot log cog
+
+Output:
+5
+*/
+
+import java.util.*;
+
+public class WordLadder {
+
+    static int solve(String start,String end,ArrayList<String> a) {
+        HashSet<String> set=new HashSet<>(a);
+
+        if(!set.contains(end))
+            return 0;
+
+        Queue<String> q=new LinkedList<>();
+        q.add(start);
+
+        HashSet<String> vis=new HashSet<>();
+        vis.add(start);
+
+        int level=1;
+
+        while(!q.isEmpty()) {
+            int size=q.size();
+
+            for(int i=0;i<size;i++) {
+                String s=q.remove();
+
+                if(s.equals(end))
+                    return level;
+
+                char[] ch=s.toCharArray();
+
+                for(int j=0;j<ch.length;j++) {
+                    char old=ch[j];
+
+                    for(char c='a';c<='z';c++) {
+                        if(c==old)
+                            continue;
+
+                        ch[j]=c;
+                        String next=new String(ch);
+
+                        if(set.contains(next) && !vis.contains(next)) {
+                            vis.add(next);
+                            q.add(next);
+                        }
+                    }
+
+                    ch[j]=old;
+                }
+            }
+
+            level++;
+        }
+
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        String start=sc.next();
+        String end=sc.next();
+
+        int n=sc.nextInt();
+        ArrayList<String> a=new ArrayList<>();
+
+        for(int i=0;i<n;i++)
+            a.add(sc.next());
+
+        System.out.println(solve(start,end,a));
+    }
+}
