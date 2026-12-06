@@ -1,0 +1,77 @@
+/*
+Cheapest Flights Within K Stops
+
+Given n cities and a list of flights.
+Each flight has source, destination and price.
+
+Find the cheapest price from src to dst
+using at most k stops.
+
+If no route exists, return -1.
+
+Example:
+Input:
+4 5
+0 1 100
+1 2 100
+2 0 100
+1 3 600
+2 3 200
+0 3 1
+
+Output:
+700
+*/
+
+import java.util.*;
+
+public class CheapestFlights {
+
+    static int solve(int n,int[][] a,int src,int dst,int k) {
+        int[] d=new int[n];
+        Arrays.fill(d,Integer.MAX_VALUE);
+
+        d[src]=0;
+
+        for(int i=0;i<=k;i++) {
+            int[] temp=d.clone();
+
+            for(int[] x:a) {
+                if(d[x[0]]!=Integer.MAX_VALUE) {
+                    int cost=d[x[0]]+x[2];
+
+                    if(cost<temp[x[1]])
+                        temp[x[1]]=cost;
+                }
+            }
+
+            d=temp;
+        }
+
+        if(d[dst]==Integer.MAX_VALUE)
+            return -1;
+
+        return d[dst];
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+
+        int[][] a=new int[m][3];
+
+        for(int i=0;i<m;i++) {
+            a[i][0]=sc.nextInt();
+            a[i][1]=sc.nextInt();
+            a[i][2]=sc.nextInt();
+        }
+
+        int src=sc.nextInt();
+        int dst=sc.nextInt();
+        int k=sc.nextInt();
+
+        System.out.println(solve(n,a,src,dst,k));
+    }
+}
