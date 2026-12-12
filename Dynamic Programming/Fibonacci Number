@@ -1,0 +1,43 @@
+/*
+Fibonacci Number
+
+Given an integer n, find the nth Fibonacci number.
+
+The sequence starts with 0 and 1.
+Every next number is the sum of the previous two numbers.
+
+Example:
+Input:
+6
+
+Output:
+8
+*/
+
+import java.util.*;
+
+public class FibonacciNumber {
+
+    static int solve(int n) {
+        if(n<=1)
+            return n;
+
+        int a=0,b=1;
+
+        for(int i=2;i<=n;i++) {
+            int c=a+b;
+            a=b;
+            b=c;
+        }
+
+        return b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        int n=sc.nextInt();
+
+        System.out.println(solve(n));
+    }
+}
