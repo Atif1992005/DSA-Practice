@@ -1,0 +1,52 @@
+/*
+House Robber
+
+A robber wants to rob houses.
+Each house contains some money.
+
+The robber cannot rob two adjacent houses.
+
+Find the maximum amount of money
+that can be collected.
+
+Example:
+Input:
+4
+1 2 3 1
+
+Output:
+4
+*/
+
+import java.util.*;
+
+public class HouseRobber {
+
+    static int solve(int[] a) {
+        int prev1=0,prev2=0;
+
+        for(int i=0;i<a.length;i++) {
+            int take=a[i]+prev2;
+            int notTake=prev1;
+
+            int curr=Math.max(take,notTake);
+
+            prev2=prev1;
+            prev1=curr;
+        }
+
+        return prev1;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        int n=sc.nextInt();
+        int[] a=new int[n];
+
+        for(int i=0;i<n;i++)
+            a[i]=sc.nextInt();
+
+        System.out.println(solve(a));
+    }
+}
