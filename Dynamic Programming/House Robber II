@@ -1,0 +1,64 @@
+/*
+House Robber II
+
+Houses are arranged in a circle.
+Each house contains some money.
+
+The robber cannot rob two adjacent houses.
+The first and last houses are also adjacent.
+
+Find the maximum money that can be collected.
+
+Example:
+Input:
+3
+2 3 2
+
+Output:
+3
+*/
+
+import java.util.*;
+
+public class HouseRobberII {
+
+    static int rob(int[] a,int start,int end) {
+        int prev1=0,prev2=0;
+
+        for(int i=start;i<=end;i++) {
+            int take=a[i]+prev2;
+            int notTake=prev1;
+
+            int curr=Math.max(take,notTake);
+
+            prev2=prev1;
+            prev1=curr;
+        }
+
+        return prev1;
+    }
+
+    static int solve(int[] a) {
+        int n=a.length;
+
+        if(n==1)
+            return a[0];
+
+        int x=rob(a,0,n-2);
+        int y=rob(a,1,n-1);
+
+        return Math.max(x,y);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        int n=sc.nextInt();
+        int[] a=new int[n];
+
+        for(int i=0;i<n;i++)
+            a[i]=sc.nextInt();
+
+        System.out.println(solve(a));
+    }
+}
